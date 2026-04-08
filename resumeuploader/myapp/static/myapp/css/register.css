@@ -1,0 +1,263 @@
+/* ===== Register Page ===== */
+/* Reuses login.css styles - same card and form styling */
+.register-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.register-card {
+    background: #1F2937;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.1);
+    padding: 40px;
+    margin-top: 40px;
+    border-top: 4px solid var(--secondary-color);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-icon {
+    font-size: 50px;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.register-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input:not([type="radio"]):not([type="checkbox"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #374151;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+    background-color: #111827;
+    color: #E5E7EB;
+}
+
+.form-group input:not([type="radio"]):not([type="checkbox"]):focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9CA3AF;
+    opacity: 0.8;
+}
+
+/* Radio Button Styling */
+.form-group input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+.form-group label input[type="radio"] {
+    margin-right: 8px;
+}
+
+/* Radio Button Container */
+.form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-right: 25px;
+    float: left;
+}
+
+.form-check input[type="radio"],
+.form-check input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+.form-check label {
+    margin-bottom: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #E5E7EB;
+}
+
+/* Fieldset for Radio Groups */
+.form-group fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.form-group fieldset legend {
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 12px;
+    font-size: 14px;
+    padding: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group fieldset .form-check {
+    display: inline-flex;
+    margin-right: 20px;
+    margin-bottom: 8px;
+}
+
+/* Checkbox Styling */
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+.form-group input[type="checkbox"]:not(:last-child) {
+    margin-right: 15px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border: none;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 123, 153, 0.4);
+}
+
+/* Form Card Styling */
+.form-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 123, 153, 0.15);
+    padding: 25px 30px;
+    border-top: 4px solid var(--secondary-color);
+}
+
+.form-card h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+.form-card h3 i {
+    margin-right: 8px;
+    color: var(--secondary-color);
+}
+
+/* Better Radio/Checkbox Group Styling */
+.radiogroup,
+.checkboxgroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.radiogroup label,
+.checkboxgroup label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 0;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.radiogroup label:hover,
+.checkboxgroup label:hover {
+    background: rgba(0, 168, 204, 0.1);
+}
+
+.radiogroup input[type="radio"],
+.checkboxgroup input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+/* Styled radio/checkbox option wrapper */
+.radiogroup > div,
+.checkboxgroup > div {
+    display: flex;
+    align-items: center;
+}
+
+.radiogroup > div label,
+.checkboxgroup > div label {
+    margin: 0;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .form-card {
+        padding: 25px;
+    }
+
+    .register-container {
+        margin: 0 10px;
+    }
+
+    .radiogroup,
+    .checkboxgroup {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .radiogroup label,
+    .checkboxgroup label {
+        width: 100%;
+    }
+}

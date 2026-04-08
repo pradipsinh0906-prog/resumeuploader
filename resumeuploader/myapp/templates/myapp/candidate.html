@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load myfilter static %}
+
+{% block title %}CareerDrop - Candidate Profile{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/candidate.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="header-section">
+        <h1><i class="fas fa-user-check"></i> Candidate Profile</h1>
+        <p>Detailed resume information</p>
+    </div>
+
+    <div class="container my-5">
+        <div class="candidate-detail">
+            <div class="candidate-header">
+                {% if candidate.profile_image %}
+                    <img src="{{candidate.profile_image.url}}" class="profile-image" alt="{{ candidate.name }}">
+                {% else %}
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                {% endif %}
+                <div>
+                    <span class="app-number">#{{ candidate.id }}</span>
+                    <h1>{{ candidate.name }}</h1>
+                    <p><i class="fas fa-envelope"></i> {{ candidate.email }}</p>
+                </div>
+            </div>
+
+            <div class="candidate-body">
+                <div class="info-grid">
+                    <div class="detail-row">
+                        <div class="detail-label"><i class="fas fa-birthday-cake"></i> Date of Birth</div>
+                        <div class="detail-value">{{ candidate.dob }}</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label"><i class="fas fa-venus-mars"></i> Gender</div>
+                        <div class="detail-value">{{ candidate.gender }}</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label"><i class="fas fa-phone"></i> Mobile Number</div>
+                        <div class="detail-value">{{ candidate.mobile }}</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label"><i class="fas fa-map-marker-alt"></i> Location</div>
+                        <div class="detail-value">
+                            {{ candidate.locality }}, {{ candidate.city }}<br>
+                            <small>{{ candidate.state }} - {{ candidate.pin }}</small>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label"><i class="fas fa-briefcase"></i> Preferred Job Cities</div>
+                        <div class="detail-value">{{ candidate.job_city|remove_special:"[]'" }}</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label"><i class="fas fa-file-download"></i> Attachment</div>
+                        <div class="detail-value">
+                            {% if candidate.my_file %}
+                                <a href="{{candidate.my_file.url}}" class="download-link" download>
+                                    <i class="fas fa-download"></i> Download Resume
+                                </a>
+                            {% else %}
+                                <span class="text-muted">No document attached</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="{% url 'CandidateList' %}" class="back-button"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

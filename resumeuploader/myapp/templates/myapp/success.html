@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CareerDrop - Registration Successful{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/success.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="header-section">
+        <h1><i class="fas fa-check-circle"></i> Thank You!</h1>
+    </div>
+
+    <div class="container main-container">
+        <div class="success-container">
+            <div class="success-card">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+
+                <h2 class="success-title">Registration Successful!</h2>
+                
+                <p class="success-subtitle">
+                    Thank you for submitting your resume. Your application has been received.
+                </p>
+
+                <div class="success-message">
+                    <p><strong>What's Next?</strong></p>
+                    <p>Our HR team will review your profile and resume. You'll be contacted if there are any matching opportunities.</p>
+                </div>
+
+                <div class="features-list">
+                    <ul>
+                        <li>Your profile has been created</li>
+                        <li>Resume has been uploaded successfully</li>
+                        <li>Information stored securely</li>
+                        <li>HR will review your application</li>
+                    </ul>
+                </div>
+
+                <p class="success-note">
+                    <i class="fas fa-info-circle"></i> 
+                    Please keep your profile updated with latest information
+                </p>
+
+                <a href="{% url 'Home' %}" class="btn-home">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

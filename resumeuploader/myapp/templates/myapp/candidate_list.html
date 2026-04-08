@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CareerDrop - HR Dashboard{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="header-section">
+        <h1><i class="fas fa-users"></i> HR Candidate Dashboard</h1>
+        <p>View and manage all registered candidates</p>
+    </div>
+
+    <div class="container">
+        <div class="hr-dashboard">
+            <div class="dashboard-header">
+                <h2><i class="fas fa-list-check"></i> All Candidates</h2>
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ total_candidates }}</span>
+                        <span class="stat-label">Total Candidates</span>
+                    </div>
+                </div>
+            </div>
+
+            {% if candidates %}
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by name, email, or phone..." onkeyup="searchTable()">
+                    <button class="btn-export" onclick="printTable()"><i class="fas fa-print"></i> Print</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="candidates-table" id="candidatesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Date of Birth</th>
+                                <th>Location</th>
+                                <th>Gender</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for candidate in candidates %}
+                                <tr>
+                                    <td><strong>{{ candidate.id }}</strong></td>
+                                    <td class="candidate-name">
+                                        <i class="fas fa-user-circle"></i> {{ candidate.name }}
+                                    </td>
+                                    <td>{{ candidate.email }}</td>
+                                    <td>{{ candidate.mobile }}</td>
+                                    <td>{{ candidate.dob }}</td>
+                                    <td>{{ candidate.city }}, {{ candidate.state }}</td>
+                                    <td>
+                                        <span class="badge-status">{{ candidate.gender }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'Candidate' candidate.id %}" class="view-btn">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No Candidates Yet</h3>
+                    <p class="text-muted">Start by uploading candidate resumes to see them here.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function searchTable() {
+            let input = document.getElementById("searchInput");
+            let filter = input.value.toLowerCase();
+            let table = document.getElementById("candidatesTable");
+            let rows = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+                let row = rows[i];
+                let text = row.innerText.toLowerCase();
+                
+                if (text.includes(filter)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            }
+        }
+
+        function printTable() {
+            let printWindow = window.open('', '', 'height=600,width=800');
+            let table = document.getElementById('candidatesTable').outerHTML;
+            let css = `<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">`;
+            
+            printWindow.document.write(`
+                <html>
+                <head>
+                    ${css}
+                    <title>Candidates List</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        h2 { text-align: center; margin-bottom: 20px; }
+                        table { width: 100%; border-collapse: collapse; }
+                        th { background-color: #667eea; color: white; padding: 10px; text-align: left; }
+                        td { padding: 10px; border-bottom: 1px solid #ddd; }
+                        tr:hover { background-color: #f5f5f5; }
+                    </style>
+                </head>
+                <body>
+                    <h2>Candidates List</h2>
+                    ${table}
+                    <script>
+                        window.print();
+                        window.close();
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,467 @@
+:root {
+    --primary-color: #1E3A5F;
+    --secondary-color: #F59E0B;
+    --accent-color: #FBBF24;
+    --dark-bg: #0F1419;
+    --light-text: #F5F5F5;
+    --border-color: #1A1F2E;
+    --error-color: #FF6B6B;
+    --success-color: #51CF66;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0F1419 0%, #1A1F2E 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #E5E7EB;
+}
+
+/* Navbar Styling */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+    border-bottom: 2px solid var(--accent-color);
+    padding: 6px 0;
+    min-height: 56px;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 700;
+    color: white !important;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.navbar-brand img,
+.navbar-logo {
+    height: 38px !important;
+    width: auto !important;
+    max-width: 160px !important;
+    margin-right: 10px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transition: all 0.3s ease;
+    object-fit: contain;
+}
+
+.navbar-brand:hover img,
+.navbar-brand:hover .navbar-logo {
+    filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.4));
+    transform: scale(1.05);
+}
+
+.navbar-brand:hover {
+    color: var(--accent-color) !important;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 15px !important;
+}
+
+.nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+/* Auth Nav Links - Register & Login buttons */
+.navbar-collapse .navbar-nav:last-child .nav-item:nth-child(1) .nav-link,
+.navbar-collapse .navbar-nav:last-child .nav-item:nth-child(2) .nav-link {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 2px solid rgba(251, 191, 36, 0.6) !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    margin-left: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+.navbar-collapse .navbar-nav:last-child .nav-item:nth-child(1) .nav-link:hover,
+.navbar-collapse .navbar-nav:last-child .nav-item:nth-child(2) .nav-link:hover {
+    background: var(--secondary-color) !important;
+    border-color: var(--accent-color) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Header */
+.header-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+}
+
+.header-section h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-section p {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+/* Container */
+.main-container {
+    flex: 1;
+    padding: 30px 0;
+}
+
+/* Form Card */
+.form-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.15);
+    padding: 25px 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--secondary-color);
+}
+
+.form-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(245, 158, 11, 0.25);
+}
+
+/* Form Labels */
+.form-group label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Form Controls */
+.form-control {
+    border: 2px solid #374151 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+    background-color: #111827 !important;
+    color: #E5E7EB !important;
+}
+
+.form-control:focus {
+    border-color: var(--secondary-color) !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1) !important;
+}
+
+.form-control::placeholder {
+    color: #9CA3AF !important;
+    opacity: 0.8 !important;
+}
+
+/* Radio Buttons */
+#id_gender, #id_job_city {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#id_gender > div {
+    padding-left: 10px;
+    margin-bottom: 6px;
+}
+
+#id_gender > div input[type="radio"] {
+    margin-right: 5px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+#id_gender > div label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+    color: #E5E7EB;
+}
+
+/* Checkboxes */
+#id_job_city {
+    margin-top: 10px;
+}
+
+#id_job_city > div {
+    display: flex;
+    align-items: center;
+}
+
+#id_job_city > div input[type="checkbox"] {
+    margin-right: 5px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+#id_job_city label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+    color: #E5E7EB;
+}
+
+/* Submit Button */
+.btn-submit {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Candidate List Card */
+.candidates-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+    padding: 30px;
+    height: 100%;
+    border-top: 4px solid var(--secondary-color);
+}
+
+.candidates-card h4 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 18px;
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Candidate Item */
+.candidate-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.candidate-item:last-child {
+    border-bottom: none;
+}
+
+.candidate-item:hover {
+    padding-left: 10px;
+    background-color: #f0f9ff;
+    border-radius: 5px;
+}
+
+.candidate-item a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    display: inline-block;
+}
+
+.candidate-item a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.candidate-id {
+    color: #999;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* Error Messages */
+.alert-danger {
+    background: linear-gradient(135deg, #FFB3B3 0%, #FF9999 100%) !important;
+    border: none !important;
+    color: #8B0000 !important;
+    border-radius: 8px !important;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #B3FFB3 0%, #99FF99 100%) !important;
+    border: none !important;
+    color: #006600 !important;
+    border-radius: 8px !important;
+    font-weight: 500;
+}
+
+.alert-error {
+    background: linear-gradient(135deg, #FFB3B3 0%, #FF9999 100%) !important;
+    border: none !important;
+    color: #8B0000 !important;
+    border-radius: 8px !important;
+    font-weight: 500;
+}
+
+/* Footer */
+footer {
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    border-top: 2px solid var(--secondary-color);
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Flatpickr Custom Styling */
+.flatpickr-calendar {
+    border-radius: 10px !important;
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15) !important;
+}
+
+.flatpickr-day.selected {
+    background: var(--secondary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.flatpickr-day:hover {
+    background: #f0f0f0 !important;
+    border-color: var(--secondary-color) !important;
+}
+
+/* Badge */
+.badge {
+    background: var(--secondary-color) !important;
+    color: white !important;
+}
+
+/* Radio Buttons */
+#id_gender, #id_job_city {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#id_gender > div {
+    padding-left: 10px;
+    margin-bottom: 6px;
+}
+
+#id_gender > div input[type="radio"] {
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+#id_gender > div label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Checkboxes */
+#id_job_city {
+    margin-top: 10px;
+}
+
+#id_job_city > div {
+    display: flex;
+    align-items: center;
+}
+
+#id_job_city > div input[type="checkbox"] {
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+#id_job_city label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .navbar-brand img,
+    .navbar-logo {
+        height: 50px !important;
+        max-width: 280px !important;
+    }
+
+    .nav-link {
+        font-size: 14px !important;
+        padding: 8px 10px !important;
+        margin-left: 5px !important;
+    }
+
+    .navbar-collapse .navbar-nav:last-child .nav-item:nth-child(1) .nav-link,
+    .navbar-collapse .navbar-nav:last-child .nav-item:nth-child(2) .nav-link {
+        margin-left: 5px !important;
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+
+    .form-card {
+        padding: 25px;
+    }
+
+    .candidates-card {
+        margin-top: 20px;
+    }
+
+    .header-section h1 {
+        font-size: 24px;
+    }
+
+    .btn-submit {
+        padding: 10px 30px;
+        font-size: 14px;
+    }
+}
